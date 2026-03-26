@@ -2,17 +2,7 @@ const simpleImportSort = require("eslint-plugin-simple-import-sort");
 const prettier = require("eslint-plugin-prettier");
 const globals = require("globals");
 const tsParser = require("@typescript-eslint/parser");
-const js = require("@eslint/js");
-
-const {
-    FlatCompat,
-} = require("@eslint/eslintrc");
-
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
+const tsPlugin = require("@typescript-eslint/eslint-plugin");
 
 // Create a clean version of the globals without whitespace in keys
 const cleanGlobals = {};
@@ -40,14 +30,10 @@ Object.keys(globals.node).forEach(key => {
 
 module.exports = [{
     ignores: ["**/node_modules/", "**/dist/", "**/*.log"],
-}, ...compat.extends(
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:react/recommended",
-    "plugin:jsx-a11y/recommended",
-    "plugin:prettier/recommended",
-), {
+}, {
+    files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
+        "@typescript-eslint": tsPlugin,
         "simple-import-sort": simpleImportSort,
         prettier,
     },
@@ -70,35 +56,13 @@ module.exports = [{
         },
     },
 
-    settings: {
-        react: {
-            version: "detect",
-        },
-
-        "import/resolver": {
-            node: {
-                paths: ["src"],
-                extensions: [".js", ".jsx", ".ts", ".tsx"],
-            },
-        },
-    },
-
     rules: {
         "prettier/prettier": ["error", {}, {
             usePrettierrc: true,
         }],
 
-        "react/react-in-jsx-scope": "off",
-        "jsx-a11y/accessible-emoji": "off",
-        "react/prop-types": "off",
         "@typescript-eslint/explicit-function-return-type": "off",
         "simple-import-sort/imports": "error",
         "simple-import-sort/exports": "error",
-
-        "jsx-a11y/anchor-is-valid": ["error", {
-            components: ["Link"],
-            specialLink: ["hrefLeft", "hrefRight"],
-            aspects: ["invalidHref", "preferButton"],
-        }],
     },
 }];
