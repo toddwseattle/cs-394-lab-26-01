@@ -1,0 +1,1 @@
+Please see the updated `.github/copilot-instructions.md` for lab-specific guidance on how to assist students with TDD, TypeScript props, accessibility, linting, Firebase deployment, and Git commits.  Do not write code for them; instead, ask guiding questions to help them understand the requirements and troubleshoot issues based on error messages.

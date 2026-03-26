@@ -15,7 +15,7 @@ In this tutorial, you'll practice component creation in React and deploying your
 
 ## Prerequisites
 
-- Node.js (v16 or newer)
+- Node.js **v20 or newer** (required — see note below)
 - npm or yarn installed
 - Basic knowledge of JavaScript/TypeScript
 - Familiarity with React concepts
@@ -24,9 +24,22 @@ In this tutorial, you'll practice component creation in React and deploying your
 
 ## Setup Instructions
 
+Check that your development environment is setup to for CS394.   See [VSCode Setup Instrucitons](https://toddwseattle.com/course-materials/vscode-setup-tutorial/) for more details on setting up your environment for this course.
+
+### Node.js Version Requirement
+
+This project requires **Node.js v20 or newer**. If `npm install` gives you an "Unsupported engine" error, your Node version is too old. To fix this:
+
+- **Using nvm:** run `nvm install 20 && nvm use 20` (or just `nvm use` — the `.nvmrc` file will pick the right version)
+- **Without nvm:** download the long term support (LTS) version from [nodejs.org](https://nodejs.org)
+
+
+You can check your current version with `node --version`.
+
 ### Step 1: Clone the Template Repository
 
-Use the instructions and link provided in Canvas to clone the template repository to your local machine.
+Use the instructions and link provided in Canvas to clone the template repository to your local machine using GitHub Classroom.
+
 
 ### Step 2: Install Dependencies and make sure the template works
 
@@ -227,6 +240,11 @@ git push -u origin main
 | **Firebase Deployment** | 2 points | Application is successfully deployed to Firebase Hosting and accessible via the provided URL                          |
 
 **Note:** The Firebase URL must be submitted in Canvas to receive credit for deployment.
+
+## AI Usage Guidelines/Notes
+
+This repository is configured to let you use GitHub Copilot to assist you.  It's instructions are specifically configured to help you learn.   If you modify the instructions, the lab will not pass the grading checks which look for changed files.  Feel free to use copilot, but don't have it solve the lab for you in one shot (it can); you will only cheat yourself.  Copilot autocomplete is also disabled for this workspace to help you with the learning process. Similar instructions are in place for other agents as well (Claude, Gemini, Codex).
+
 
 ## Helpful Resources
 
