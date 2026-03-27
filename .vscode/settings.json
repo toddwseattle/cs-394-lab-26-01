@@ -2,5 +2,8 @@
   "cSpell.words": ["degit", "loglevel", "oneline", "reactts", "riesbeck", "toddwseattle"],
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "prettier.requireConfig": true
+  "prettier.requireConfig": true,
+  "github.copilot.enable": {
+    "*": false,
+  }
 }
